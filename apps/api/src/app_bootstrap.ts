@@ -1,20 +1,19 @@
 // apps/api/src/app_bootstrap.ts
+import dotenv from 'dotenv';
+dotenv.config(); // Must be called before any env var is read
+
 import express, { Request, Response } from 'express';
-import dashboardRoutes from './routes'; // Assuming index-based routing for now
-import sourceRoutes from './routes'; 
+import routes from './routes';
 
 const app = express();
 app.use(express.json());
 
-// API Routes
-app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/sources', sourceRoutes);
-// ... the rest would be added here
+app.use('/api', routes);
 
 app.get('/health', (req: Request, res: Response) => res.json({ status: 'ok' }));
 
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3001;
 
 app.listen(PORT, () => {
-  console.log(`API Skeleton server is running on port ${PORT}`);
+  console.log(`API server running on http://localhost:${PORT}`);
 });

@@ -48,7 +48,8 @@ export class ScoringUtil {
     
     // Within 24 hours = 10, decays linearly over 7 days to 0
     if (diffHours <= 24) return 10;
-    const score = 10 - (diffHours - 24) / (24 * 6);
+    const decayDays = (diffHours - 24) / 24;
+    const score = 10 - (decayDays / 7) * 10;
     return Math.max(0, score);
   }
 

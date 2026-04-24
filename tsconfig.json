@@ -11,6 +11,6 @@
     "rootDir": "./",
     "types": ["jest", "node"]
   },
-  "include": ["apps/**/*", "packages/**/*", "jest.config.js"],
+  "include": ["apps/api/**/*", "jest.config.js"],
   "exclude": ["node_modules"]
 }
